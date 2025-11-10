@@ -1,0 +1,13 @@
+function dst=cvpr_compare(F1, F2)
+
+% This function should compare F1 to F2 - i.e. compute the distance
+% between the two descriptors
+
+x=F1-F2;
+x=x.^2; 
+x=sum(x); 
+dst=sqrt(x);
+%dst = x;
+1 - (dot(f1, f2) / (norm(f1)*norm(f2) + eps));
+
+return;

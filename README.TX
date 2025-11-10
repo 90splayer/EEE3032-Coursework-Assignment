@@ -1,0 +1,124 @@
+Coursework: Visual Search of an Image Collection
+
+Module: EEE3032 – Computer Vision and Pattern Recognition
+Author: Ojogbo Chibuzor Michael
+Date: 10-11-2025
+
+
+1. Overview
+
+This coursework implements a Visual Search System for the MSRCv2 image collection.
+The goal is to extract image descriptors, perform visual search using multiple distance measures, and evaluate retrieval performance through precision–recall curves and confusion matrices.
+
+Two main descriptor types are implemented and analyzed:
+
+Global Color Histogram Descriptors
+
+Spatial Grid Descriptors
+
+Dimensionality reduction is also performed using Principal Component Analysis (PCA), followed by a comparison between Euclidean and Mahalanobis distances in reduced feature space.
+
+All generated outputs (descriptors, search results, and evaluation plots) are stored in the cwsolution folder.
+
+
+2. Folder Structure
+
+cwork_basecode_2012/
+│
+├── cwsolution/
+│   ├── descriptors/
+│   ├── globalRGBhisto/ 
+│   ├── spatialGrid/ 
+│   ├── pca_mahal_results/       
+│
+├── msrc_objcategimagedatabase_v2/
+│   ├── Images/                  → Source images (.bmp)
+│   └── GroundTruth/             → Ground-truth label masks
+│
+├── spatial grid
+│    ├── grid_descriptors
+│    ├── grid_visualsearch
+│
+├── cvpr_computedescriptors.m
+├── cvpr_visualsearch.m
+├── evaluate_histogram.m
+├── grid_descriptors.m
+├── grid_visualsearch.m
+├── evaluate_spatial.m
+└── pca_mahal_analysis.m
+
+
+3. How to Run
+Step 1 – Set Working Directory
+
+Start by setting the coursework folder as your MATLAB working directory:
+
+cd('Course Work');
+
+Step 2 – Compute Color Histogram Descriptors
+
+Run: cvpr_computedescriptors
+
+This generates the color histogram descriptors for all images in the MSRC dataset and saves them under:
+cwsolution/descriptors/globalRGBhisto/
+
+Step 3 – Perform Visual Search (Color Histogram)
+
+Run: cvpr_visualsearch
+This script performs a visual search using the selected query image and computes similarity rankings using:
+Euclidean Distance
+City Block (Manhattan) Distance
+Cosine Distance
+
+Step 4 – Evaluate Color Histogram Retrieval
+
+Run: evaluate_histogram
+
+This evaluates retrieval performance across the dataset for the three distance measures above.
+
+Outputs:
+
+Precision–Recall (PR) curves
+Confusion matrices
+Mean Average Precision (mAP) values
+
+Results are saved under: cwsolution/globalRGBhisto
+
+Step 5 – Compute Spatial Grid Descriptors
+
+Run:grid_descriptors
+
+This divides each image into subregions (spatial grids) and computes color histograms for each region.
+Descriptors are saved under: cwsolution/descriptors/spatialGrid/
+
+Step 6 – Perform Visual Search (Spatial Grid)
+
+Run: grid_visualsearch
+Performs visual search on the spatial grid descriptors, showing top-ranked matches for the query image.
+
+Step 7 – Evaluate Spatial Grid Retrieval
+
+Run: evaluate_spatial
+
+Computes PR curves, confusion matrices, and mean Average Precision (mAP) for Euclidean, Chi-Square, and Cosine distances.
+
+Results are saved under: cwsolution/spatialGrid
+
+Step 8 – PCA and Mahalanobis Analysis
+
+Run: pca_mahal_analysis
+
+This applies Principal Component Analysis (PCA) to both color histogram and spatial grid descriptors.
+It reduces dimensionality (e.g., to 50 components), retaining over 90% of variance, and compares:
+
+Mahalanobis Distance vs. Euclidean Distance retrieval performance.
+
+Results include:
+
+Top-10 retrieved images
+
+mAP scores
+
+Variance retained by PCA
+
+Outputs are saved in: cwsolution/pca_mahal_results
